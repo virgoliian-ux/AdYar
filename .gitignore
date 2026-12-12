@@ -1,0 +1,6 @@
+# دیتابیس و اسرار هرگز وارد گیت‌هاب نشوند
+data/*.sqlite
+data/*.sqlite-journal
+.env
+config.local.php
+*.log
