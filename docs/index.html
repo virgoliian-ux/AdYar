@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ادیار؛ یار هوشمند ادمین‌ها</title>
+<meta name="claude:search" content="ادیار یک برنامک نمونه برای ادمین‌های کانال و گروه ایتا است. ادمین پست‌ها را زمان‌بندی می‌کند، تکرار روزانه یا هفتگی می‌گذارد و متن را با هوش مصنوعی بازنویسی می‌کند. ظاهر موبایلی و راست‌چین دارد؛ شبیه ابزارهای زمان‌بندی پست در تلگرام. سه پلن دارد: کاکتوس (آزمایشی ۷ روزه)، اکالیپتوس و سیب. صفحه‌ی حساب کاربری برای ویرایش اطلاعات و خرید پلن دارد. همچنین تقویم هفتگی محتوا را با هوش مصنوعی پیشنهاد می‌دهد.">
+<link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABAACAwUHBgH/xAAwEAABAwIEBAMHBQAAAAAAAAABAgMEABEFEiExBkFRYQcTIhQVMjNCcrFxgYKh0f/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A2OlSoHEfeSgluAGRm+Jbl9Nex00560B1LYXNeJzZRmte2ttqBDwnpXGcS6wr6gNdAdj2P9jagJZlx5Bsy6lwjfLyqaomWkx2zcjqTawH+CnMvtSGw4ysOIOyk6gje4PMd6COW0+9HKY0gx3bgpXlChodiOYOx2PeqXirFZeGYFKlpktRURmwXnbEqUo7IR0JJGp6ir511DDZccNkjUmxPesTxabxR4i497lai+yREOeaUBKghCTs6tR39NiB30FBNwVxdPxfiBjCZKH1iUVZXWpzqFt2SVdbK2511eKL4hwV9rzMSfSxIfDLLjryTqds29rWNztpeuKYwxnhrxhw7D8PUFpZdZQbKvqpuyrnrqT+9a7NgLmTWH5TbflNJLQbzZsxWpIJOg+kEfyNFMbgyExEw8XnGf7UcjjZSEi3QWAJHW+4q4SkJSEpACQLAAWAFASYQKQzHdcYcWhVnUK9dxa1yd/0oyOHhHbEgpL2UZykWGa2tqIkoOE5GQXo8dTYTHX5aW0WGQBI9IFGU1bTbnzG0L+5INBnvD/h+5H47k4/KfeKWn3HW23kXLhXfKrPfWwJuLAg2rvpXwtDq6j814YMa+jKU/bdP4pqsPjLsFpWoAghKnVEXHa9BH5zj89gx20rYQFh10qsBcCwTp6jca8h15UbSAAAAFgNhSoP/9k=">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{
+  --paper:#f2f5f3; --card:#ffffff; --ink:#14232b; --muted:#5d6e74;
+  --line:#d9e1de; --teal:#0e7c7b; --teal-d:#0a5c5b; --saffron:#e8a33d;
+  --danger:#c2412d; --ok:#2e8b57; --bubble:#dff1ee;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1a20; --card:#17262e; --ink:#e8f0ee; --muted:#93a6ab;
+        --line:#26383f; --teal:#3fb8b4; --teal-d:#6fd0cc; --bubble:#1c3a3d;
+        --danger:#ef7a66; --ok:#5cc98a}}
+:root[data-theme="dark"]{--paper:#0f1a20; --card:#17262e; --ink:#e8f0ee; --muted:#93a6ab;
+        --line:#26383f; --teal:#3fb8b4; --teal-d:#6fd0cc; --bubble:#1c3a3d;
+        --danger:#ef7a66; --ok:#5cc98a}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Vazirmatn,"IRANSans",Tahoma,system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.8;font-size:15px;
+  padding:0 16px calc(84px + var(--safe-b));
+  max-width:560px;margin-inline:auto;
+}
+.top{padding:calc(18px + env(safe-area-inset-top,0px)) 4px 10px}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.top p{color:var(--muted);font-size:13px}
+h2{font-size:17px;margin:18px 0 8px}
+
+/* tabs */
+.tabs{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:center;gap:4px;padding:8px 12px calc(8px + var(--safe-b))}
+.tabs a{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:12px;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:12px}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--teal-d);font-weight:700}
+.tabs a.main{background:var(--teal);color:#fff}
+.tabs a.main.on{background:var(--teal-d);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid var(--saffron);outline-offset:2px}
+
+/* forms */
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;
+  padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;border:0;background:none;font:inherit;padding:9px 4px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff;font-weight:700}
+.btn{width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--teal);color:#fff;
+  font:inherit;font-weight:700;padding:13px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:none;color:var(--teal-d);border:1px solid var(--line)}
+
+/* live preview: how the post will look in the channel */
+.preview{margin-top:16px}
+.bubble{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:10px 14px;
+  white-space:pre-wrap;word-break:break-word;min-height:44px}
+.bubble.empty{color:var(--muted)}
+.bubble small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+
+/* posts list */
+.day{font-size:13px;color:var(--muted);font-weight:700;margin:20px 0 6px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.post .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.post .txt{margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.badge{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.badge.pending{color:var(--saffron)} .badge.sent{color:var(--ok)} .badge.failed{color:var(--danger)}
+.err{color:var(--danger);font-size:12px}
+.del{border:0;background:none;color:var(--danger);font:inherit;font-size:12px;cursor:pointer;padding:2px 0}
+
+.empty-state{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty-state a{color:var(--teal-d);font-weight:700}
+#toast{position:fixed;inset:auto 16px calc(90px + var(--safe-b)) 16px;max-width:520px;margin:auto;
+  background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:12px;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+#toast.bad{background:var(--danger);color:#fff}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+.chip.ai{border-color:var(--saffron)}
+.chip:disabled{opacity:.6}
+
+.demo{background:var(--saffron);color:#2a1d00;border-radius:12px;padding:8px 12px;font-size:12px;margin:4px 0 8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.demo button{border:0;background:#2a1d00;color:#fff;font:inherit;font-size:12px;border-radius:8px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+:root{box-sizing:border-box}
+.plan{display:flex;justify-content:space-between;gap:8px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:8px}
+.plan a{color:var(--teal-d);font-weight:700;text-decoration:none}
+.plan.lock{border-color:var(--danger);color:var(--danger)}
+.top{display:flex;gap:12px;align-items:center}.top img{width:52px;height:52px;border-radius:14px;flex:none;background:#fff}
+.pc{display:flex;gap:12px;align-items:center}.pc img{width:88px;height:88px;border-radius:12px;object-fit:cover;flex:none}.pc>div{flex:1;min-width:0}.cur{border-color:var(--teal)}
+.plan.cal{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;text-decoration:none}
+.feat{margin:8px 0 4px;padding-inline-start:18px;font-size:13px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<header class="top"><img src="data:image/jpeg;base64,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" alt="لوگوی ادیار" width="52" height="52"><div><h1>ادیار</h1><p>یار هوشمند ادمین‌ها</p></div></header>
+<div class="demo"><span>نسخه‌ی نمایشی: داده‌ها نمونه‌اند و ارسال و هوش مصنوعی شبیه‌سازی می‌شوند.</span><button id="sim">ارسال پست‌های صف</button></div>
+<div class="plan" id="strip"></div>
+<a class="plan cal" href="#calendar"><span>✨ تقویم ۷ روزه‌ی محتوا با هوش مصنوعی</span><span>بساز ←</span></a>
+<main id="view" aria-live="polite"></main>
+<nav class="tabs" aria-label="بخش‌ها">
+  <a href="#posts" data-tab="posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>پست‌ها</a>
+  <a href="#new" data-tab="new" class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>پست جدید</a>
+  <a href="#channels" data-tab="channels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6"/></svg>کانال‌ها</a>
+<a href="#account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>حساب</a>
+</nav>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const view = document.getElementById('view');
+const state = { channels: [], posts: [], draft: { repeat: 'none', ts: null } };
+
+/* ---------- نسخه‌ی نمایشی: داده‌ها فقط در حافظه‌اند ---------- */
+const T = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return Math.floor(x / 1000); };
+const db = { n: 10, ai: 15, trial: 7, calUsed: false, cal: null, plan: null, inv: 0, renew: '', user: { name: 'کاربر نمونه', eid: '48210537', phone: '', field: 'خبری و رسانه‌ای', tone: 'صمیمی' },
+  ch: [{ id: 1, title: 'کانال اخبار فناوری', chat_id: '@technews' }, { id: 2, title: 'گروه دوستان', chat_id: '@friends' }],
+  posts: [
+    { id: 1, channel_id: 1, text: 'صبح بخیر! خلاصه‌ی خبرهای امروز دنیای فناوری را اینجا بخوانید.', scheduled_at: T(1, 8), repeat: 'daily', status: 'pending' },
+    { id: 2, channel_id: 2, text: 'یادآوری: جمعه ساعت ۱۸ دورهمی داریم. فراموش نکنید.', scheduled_at: T(2, 18), repeat: 'none', status: 'pending' },
+    { id: 3, channel_id: 1, text: 'مسابقه‌ی هفتگی شروع شد؛ جواب را زیر همین پست بنویسید.', scheduled_at: T(-1, 20), repeat: 'weekly', status: 'sent' }] };
+const AI = {
+  rewrite: t => '✨ ' + t.trim().replace(/\s+/g, ' ') + '\n\nبرای خبرهای بیشتر، کانال را دنبال کنید.',
+  shorten: t => t.trim().split(/(?<=[.!؟?])\s+/)[0].slice(0, 140),
+  generate: t => '📢 ' + t.trim() + '\n\nهر آنچه باید بدانید، در یک نگاه.\nنظرتان را بنویسید 👇' };
+async function api(route, { method = 'GET', body, query = '' } = {}) {
+  await new Promise(r => setTimeout(r, route === 'ai' ? 900 : 200));
+  const k = method + ' ' + route;
+  if (k === 'GET channels') return db.ch;
+  if (k === 'POST channels') { db.ch.push({ id: db.n++, title: body.title.trim(), chat_id: body.chat_id.trim() }); return {}; }
+  if (k === 'GET posts') return db.posts.map(p => ({ ...p, channel_title: db.ch.find(c => c.id === p.channel_id)?.title || '' }));
+  if (k === 'POST posts') { db.posts.push({ id: db.n++, status: 'pending', ...body }); return {}; }
+  if (k === 'DELETE posts') { const id = +query.split('id=')[1]; db.posts = db.posts.filter(p => p.id !== id); return {}; }
+  if (k === 'POST ai') {
+    if (db.ai <= 0) throw new Error('سهمیه‌ی امروز هوش مصنوعی تمام شد');
+    db.ai--; return { text: AI[body.mode](body.text), remaining: db.ai };
+  }
+  throw new Error('not found');
+}
+function simulateSend() {
+  let n = 0;
+  db.posts.forEach(p => { if (p.status !== 'pending') return; n++;
+    if (p.repeat === 'none') p.status = 'sent'; else p.scheduled_at += p.repeat === 'daily' ? 86400 : 604800; });
+  toast(n ? n + ' پست ارسال شد' : 'پستی در صف نیست'); route();
+}
+document.getElementById('sim').onclick = simulateSend;
+
+/* ---------- ابزارها ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long' });
+const faFull = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const faTime = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' });
+const REPEAT = { none: 'یک‌بار', daily: 'هر روز', weekly: 'هر هفته' };
+const STATUS = { pending: 'در صف', sent: 'ارسال شد', failed: 'ناموفق' };
+
+let toastTimer;
+function toast(msg, bad = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 2800);
+}
+
+function toLocalInput(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function quickTimes() {
+  const now = new Date(), at = (addDays, h) => { const d = new Date(now); d.setDate(d.getDate() + addDays); d.setHours(h, 0, 0, 0); return d; };
+  const list = [];
+  if (now.getHours() < 20) list.push(['امشب ۲۱:۰۰', at(0, 21)]);
+  list.push(['فردا ۸ صبح', at(1, 8)], ['فردا ۲۰:۰۰', at(1, 20)]);
+  return list;
+}
+
+/* ---------- صفحه‌ها ---------- */
+async function showPosts() {
+  view.innerHTML = '<p class="hint">در حال بارگذاری…</p>';
+  try { state.posts = await api('posts'); } catch (e) { return fail(e); }
+  if (!state.posts.length) {
+    view.innerHTML = `<div class="empty-state"><p>هنوز پستی زمان‌بندی نکرده‌ای.</p><p><a href="#new">اولین پست را بساز</a></p></div>`;
+    return;
+  }
+  const groups = {};
+  [...state.posts].sort((a, b) => a.scheduled_at - b.scheduled_at).forEach(p => {
+    (groups[fa.format(new Date(p.scheduled_at * 1000))] ??= []).push(p);
+  });
+  view.innerHTML = Object.entries(groups).map(([day, items]) => `
+    <div class="day">${day}</div>
+    ${items.map(p => `
+      <article class="post">
+        <div class="meta"><span>${esc(p.channel_title)} · ${faTime.format(new Date(p.scheduled_at * 1000))}</span>
+          <span class="badge ${p.status}">${STATUS[p.status]}</span></div>
+        <div class="txt">${esc(p.text)}</div>
+        <div class="meta"><span>${REPEAT[p.repeat]}</span>
+          <button class="del" data-id="${p.id}">حذف</button></div>
+        ${p.error ? `<div class="err">${esc(p.error)}</div>` : ''}
+      </article>`).join('')}`).join('');
+}
+
+function showNew() {
+  if (locked()) { toast('دوره‌ی رایگان تمام شد؛ یک پلن انتخاب کن', true); location.hash = '#account'; return; }
+  if (!state.channels.length) {
+    api('channels').then(c => { state.channels = c; renderNew(); }).catch(fail);
+    return;
+  }
+  renderNew();
+}
+function renderNew() {
+  if (!state.channels.length) {
+    view.innerHTML = `<div class="empty-state"><p>برای زمان‌بندی پست، اول یک کانال اضافه کن.</p><p><a href="#channels">افزودن کانال</a></p></div>`;
+    return;
+  }
+  const d = state.draft;
+  view.innerHTML = `
+    <label for="ch">کانال یا گروه</label>
+    <select id="ch">${state.channels.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
+
+    <label for="txt">متن پست</label>
+    <textarea id="txt" maxlength="4000" placeholder="متن پست را بنویس…"></textarea>
+    <div class="hint"><span id="cnt">۰</span> از ۴۰۰۰ نویسه</div>
+    <div class="row" id="ai" style="margin-top:8px">
+      <button type="button" class="chip ai" data-m="rewrite">✨ بازنویسی</button>
+      <button type="button" class="chip ai" data-m="shorten">کوتاه‌تر</button>
+      <button type="button" class="chip ai" data-m="generate">از روی موضوع بنویس</button>
+      <button type="button" class="chip" id="undo" hidden>برگردان</button>
+    </div>
+    <div class="hint" id="aihint">برای «از روی موضوع بنویس»، فقط موضوع را در کادر بالا بنویس.</div>
+
+    <div class="preview"><div class="hint">پیش‌نمایش در کانال</div>
+      <div class="bubble empty" id="pv">متن پست اینجا نمایش داده می‌شود</div></div>
+
+    <label>زمان ارسال</label>
+    <div class="row" id="chips">${quickTimes().map(([l, dt], i) => `<button type="button" class="chip" data-i="${i}">${l}</button>`).join('')}</div>
+    <input type="datetime-local" id="when" style="margin-top:8px" aria-label="زمان دلخواه">
+    <div class="hint" id="whenfa">زمانی انتخاب نشده</div>
+
+    <label>تکرار</label>
+    <div class="seg" id="rep">${Object.entries(REPEAT).map(([k, v]) => `<button type="button" data-k="${k}" class="${k === d.repeat ? 'on' : ''}">${v}</button>`).join('')}</div>
+
+    <button class="btn" id="go">زمان‌بندی پست</button>`;
+
+  const txt = view.querySelector('#txt'), pv = view.querySelector('#pv'), when = view.querySelector('#when');
+  const whenfa = view.querySelector('#whenfa'), quick = quickTimes();
+  const setWhen = dt => { when.value = toLocalInput(dt); syncWhen(); };
+  const syncWhen = () => {
+    const dt = new Date(when.value);
+    d.ts = isNaN(dt) ? null : Math.floor(dt.getTime() / 1000);
+    whenfa.textContent = d.ts ? faFull.format(dt) : 'زمانی انتخاب نشده';
+    view.querySelectorAll('#chips .chip').forEach((c, i) => c.classList.toggle('on', d.ts && Math.floor(quick[i][1].getTime() / 1000) === d.ts));
+  };
+  txt.addEventListener('input', () => {
+    view.querySelector('#cnt').textContent = txt.value.length.toLocaleString('fa-IR');
+    pv.textContent = txt.value || 'متن پست اینجا نمایش داده می‌شود';
+    pv.classList.toggle('empty', !txt.value);
+  });
+  let prev = null;
+  view.querySelector('#ai').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'undo') { txt.value = prev; prev = null; b.hidden = true; txt.dispatchEvent(new Event('input')); return; }
+    if (!txt.value.trim()) return toast('اول متن یا موضوع را بنویس', true);
+    const label = b.textContent; b.disabled = true; b.textContent = 'در حال نوشتن…';
+    try {
+      const r = await api('ai', { method: 'POST', body: { text: txt.value, mode: b.dataset.m } });
+      prev = txt.value; txt.value = r.text; txt.dispatchEvent(new Event('input'));
+      view.querySelector('#undo').hidden = false;
+      view.querySelector('#aihint').textContent = `${r.remaining.toLocaleString('fa-IR')} درخواست هوش مصنوعی برای امروز باقی مانده`;
+    } catch (err) { toast(err.message, true); }
+    finally { b.disabled = false; b.textContent = label; }
+  };
+  view.querySelector('#chips').onclick = e => { const b = e.target.closest('.chip'); if (b) setWhen(quick[b.dataset.i][1]); };
+  when.addEventListener('input', syncWhen);
+  view.querySelector('#rep').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    d.repeat = b.dataset.k;
+    view.querySelectorAll('#rep button').forEach(x => x.classList.toggle('on', x === b));
+  };
+  view.querySelector('#go').onclick = async ev => {
+    const btn = ev.currentTarget;
+    if (!txt.value.trim()) return toast('متن پست خالی است', true);
+    if (!d.ts || d.ts <= Date.now() / 1000) return toast('زمان ارسال باید در آینده باشد', true);
+    btn.disabled = true;
+    try {
+      await api('posts', { method: 'POST', body: { channel_id: +view.querySelector('#ch').value, text: txt.value.trim(), scheduled_at: d.ts, repeat: d.repeat } });
+      state.draft = { repeat: 'none', ts: null };
+      toast('پست زمان‌بندی شد');
+      location.hash = '#posts';
+    } catch (e) { toast(e.message, true); btn.disabled = false; }
+  };
+}
+
+async function showChannels() {
+  view.innerHTML = '<p class="hint">در حال بارگذاری…</p>';
+  try { state.channels = await api('channels'); } catch (e) { return fail(e); }
+  view.innerHTML = `
+    <h2>کانال‌های من</h2>
+    ${state.channels.length ? state.channels.map(c => `<div class="post"><strong>${esc(c.title)}</strong><div class="meta"><span dir="ltr">${esc(c.chat_id)}</span></div></div>`).join('')
+      : '<p class="hint">هنوز کانالی اضافه نشده.</p>'}
+    <h2>افزودن کانال</h2>
+    <label for="t">نام نمایشی</label><input id="t" placeholder="مثلاً کانال اخبار">
+    <label for="c">شناسه کانال یا گروه</label><input id="c" dir="ltr" placeholder="@mychannel">
+    <label for="k">توکن بات ایتایار</label><input id="k" dir="ltr" type="password" autocomplete="off">
+    <div class="hint">بات باید در کانال یا گروه شما ادمین باشد. توکن را از ایتایار بگیرید.</div>
+    <button class="btn" id="add">افزودن کانال</button>`;
+  view.querySelector('#add').onclick = async ev => {
+    const body = { title: view.querySelector('#t').value, chat_id: view.querySelector('#c').value, bot_token: view.querySelector('#k').value };
+    if (!body.title.trim() || !body.chat_id.trim() || !body.bot_token.trim()) return toast('همه فیلدها را پر کن', true);
+    ev.currentTarget.disabled = true;
+    try { await api('channels', { method: 'POST', body }); toast('کانال اضافه شد'); showChannels(); }
+    catch (e) { toast(e.message, true); ev.currentTarget.disabled = false; }
+  };
+}
+
+function fail(e) {
+  view.innerHTML = `<div class="empty-state"><p>${esc(e.message)}</p><p><a href="">تلاش دوباره</a></p></div>`;
+}
+
+/* حذف با تأیید دومرحله‌ای، بدون confirm() */
+view.addEventListener('click', async e => {
+  const b = e.target.closest('.del'); if (!b) return;
+  if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'مطمئنی؟ دوباره بزن'; return; }
+  try { await api('posts', { method: 'DELETE', query: '&id=' + b.dataset.id }); toast('حذف شد'); showPosts(); }
+  catch (err) { toast(err.message, true); }
+});
+
+/* ---------- مسیریابی ---------- */
+const locked = () => !db.plan && db.trial <= 0;
+function renderStrip() {
+  const s = document.getElementById('strip'), names = { eucalyptus: '🌿 اکالیپتوس', apple: '🍎 سیب' };
+  s.className = 'plan' + (locked() ? ' lock' : '');
+  s.innerHTML = db.plan ? `<span>پلن فعال: ${names[db.plan]}</span><a href="#account">تغییر پلن</a>`
+    : locked() ? '<span>🌵 دوره‌ی رایگان تمام شد</span><a href="#account">انتخاب پلن</a>'
+    : `<span>🌵 کاکتوس: ${db.trial.toLocaleString('fa-IR')} روز باقی‌مانده</span><a href="#account">پلن‌ها و دعوت دوست</a>`;
+}
+const IMG = {"eucalyptus": "data:image/jpeg;base64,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", "cactus": "data:image/jpeg;base64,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", "apple": "data:image/jpeg;base64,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"};
+const ALT = { cactus: 'کاکتوس با کت و کراوات', eucalyptus: 'گیاه با گل‌های نارنجی', apple: 'پرتره با سیب‌های قرمز' };
+const FIELDS = ['خبری و رسانه‌ای', 'فروشگاه و کسب‌وکار', 'آموزشی', 'سرگرمی و طنز', 'فنی و تخصصی'], TONES = ['رسمی', 'صمیمی', 'طنز'];
+function showAccount() {
+  const u = db.user, pn = { cactus: 'کاکتوس', eucalyptus: 'اکالیپتوس', apple: 'سیب' };
+  const status = db.plan ? `پلن ${pn[db.plan]} فعال است · تمدید بعدی: ${db.renew}` : locked() ? 'دوره‌ی رایگان تمام شده؛ برای ادامه یک پلن بخر' : `کاکتوس (آزمایشی) · ${db.trial.toLocaleString('fa-IR')} روز باقی‌مانده`;
+  const P = [['cactus', 'رایگان، ۷ روز', '', ['تقویم زمان‌بندی دستی', 'یک‌بار تقویم هوش مصنوعی', '۵ بازنویسی', 'گزارش مینی هفتگی', 'قالب‌های آماده']],
+    ['eucalyptus', '۲۹۹ هزار تومان در ماه', '۲۹۹٬۰۰۰', ['همه‌ی امکانات کاکتوس', 'ایده و برنامه‌ریزی هفتگی', 'تأیید پیش‌نویس‌ها', 'آمار و گزارش کانال']],
+    ['apple', '۱ میلیون تومان در ماه', '۱٬۰۰۰٬۰۰۰', ['همه‌ی امکانات اکالیپتوس', 'کارت‌های طراحی‌شده', 'سری‌های ثابت', 'چند کانال', 'حالت تمام‌خودکار']]];
+  const opt = (arr, v) => arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+  view.innerHTML = `<h2>حساب من</h2><div class="post">
+    <label for="un">نام</label><input id="un" value="${esc(u.name)}">
+    <label for="up">شماره تماس (اختیاری)</label><input id="up" dir="ltr" inputmode="tel" placeholder="09…" value="${esc(u.phone)}">
+    <label for="uf">حوزه‌ی فعالیت کانال</label><select id="uf">${opt(FIELDS, u.field)}</select>
+    <label for="ut">لحن پست‌ها</label><select id="ut">${opt(TONES, u.tone)}</select>
+    <div class="hint">شناسه‌ی ایتا: <span dir="ltr">${u.eid}</span> (از خود ایتا گرفته می‌شود). حوزه و لحن برای پیشنهاد محتوا استفاده می‌شوند.</div>
+    <button class="btn" id="usave">ذخیره‌ی اطلاعات</button></div>
+    <h2>پلن من</h2><div class="post cur${locked() ? ' lock' : ''}">${status}</div>
+    <h2>خرید و تغییر پلن</h2>` + P.map(([k, pr, amt, f]) => `<div class="post pc${db.plan === k ? ' cur' : ''}"><img src="${IMG[k]}" alt="${ALT[k]}"><div><strong>${pn[k]}</strong> <span class="badge ${k === 'cactus' ? 'pending' : 'sent'}">${pr}</span><ul class="feat">${f.map(x => `<li>${x}</li>`).join('')}</ul>${k === 'cactus' ? '' : `<button class="btn" data-p="${k}" data-a="${amt}" style="margin-top:6px">${db.plan === k ? 'پلن فعلی' : 'خرید پلن ' + pn[k]}</button>`}</div></div>`).join('')
+    + (db.plan ? '' : `<h2>دعوت دوست</h2><div class="post">هر دوستی که ثبت‌نام کند و اولین پستش را زمان‌بندی کند، ۲ روز رایگان برای تو (${db.inv.toLocaleString('fa-IR')} از ۱۰ دوست).<div class="hint" dir="ltr">نمونه: https://eitaa.ir/adyar?startapp=ref_A1B2</div><button class="btn ghost" id="inv">دمو: یک دوست دعوت‌شده فعال شد</button><button class="btn ghost" id="day">دمو: یک روز جلو برو</button></div>`);
+  view.querySelector('#usave').onclick = () => {
+    Object.assign(u, { name: view.querySelector('#un').value.trim() || u.name, phone: view.querySelector('#up').value.trim(), field: view.querySelector('#uf').value, tone: view.querySelector('#ut').value });
+    toast('اطلاعات ذخیره شد');
+  };
+  view.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    if (db.plan === b.dataset.p) return;
+    if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'تأیید پرداخت نمایشی ' + b.dataset.a + ' تومان'; return; }
+    db.plan = b.dataset.p; db.renew = fa.format(new Date(Date.now() + 30 * 864e5)); toast('پرداخت نمایشی انجام شد و پلن فعال شد'); route();
+  });
+  const inv = view.querySelector('#inv');
+  if (inv) {
+    inv.onclick = () => { if (db.inv >= 10) return toast('به سقف ۱۰ دوست رسیدی', true); db.inv++; db.trial += 2; toast('۲ روز رایگان اضافه شد'); route(); };
+    view.querySelector('#day').onclick = () => { db.trial = Math.max(0, db.trial - 1); route(); };
+  }
+}
+function genCal(topic) {
+  const u = db.user, w = u.field.split(' ')[0], end = { 'رسمی': '', 'صمیمی': ' 😊', 'طنز': ' 😄' }[u.tone];
+  const T7 = [
+    t => `❓ سؤال روز: درباره‌ی ${t} چه تجربه‌ای دارید؟ زیر همین پست بنویسید.`,
+    t => `💡 نکته‌ی روز درباره‌ی ${t}: یک کار کوچک که امروز می‌توانید انجام دهید.`,
+    t => `🔎 معرفی هفته: یک منبع یا ابزار مفید برای ${t}.`,
+    t => `📊 نظرسنجی: دوست دارید درباره‌ی کدام بخش ${t} بیشتر بنویسیم؟`,
+    t => `⚠️ اشتباه رایج در ${t} و راه ساده‌ی پرهیز از آن.`,
+    t => `📖 یک تجربه‌ی کوتاه و کاربردی درباره‌ی ${t}.`,
+    t => `✅ جمع‌بندی هفته: مهم‌ترین نکته‌هایی که درباره‌ی ${t} گفتیم.`];
+  return T7.map((f, i) => ({ ts: T(i + 1, i % 2 ? 20 : 9), text: f(topic) + end + '\n#' + w, on: true }));
+}
+function showCalendar() {
+  if (locked()) { toast('دوره‌ی رایگان تمام شد؛ یک پلن انتخاب کن', true); location.hash = '#account'; return; }
+  if (!db.plan && db.calUsed && !db.cal) {
+    view.innerHTML = '<div class="empty-state"><p>تقویم رایگان را یک‌بار استفاده کردی. برای ساخت تقویم‌های بعدی پلن اکالیپتوس یا سیب را بگیر.</p><p><a href="#account">مشاهده‌ی پلن‌ها</a></p></div>'; return;
+  }
+  if (db.cal) return showDrafts();
+  const u = db.user;
+  view.innerHTML = `<h2>تقویم ۷ روزه‌ی محتوا</h2><p class="hint">حوزه: ${esc(u.field)} · لحن: ${esc(u.tone)} (از حساب تو؛ می‌توانی در تب «حساب» عوض کنی)</p>
+    <label for="tp">موضوع کانال یا هفته</label><input id="tp" placeholder="مثلاً: عکاسی با موبایل">
+    <button class="btn" id="mk">بساز</button>${db.plan ? '' : '<div class="hint">در پلن کاکتوس یک‌بار می‌توانی تقویم بسازی.</div>'}`;
+  view.querySelector('#mk').onclick = async e => {
+    const t = view.querySelector('#tp').value.trim();
+    if (!t) return toast('موضوع را بنویس', true);
+    e.currentTarget.disabled = true; e.currentTarget.textContent = 'در حال ساخت تقویم…';
+    await new Promise(r => setTimeout(r, 1200));
+    db.cal = genCal(t); if (!db.plan) db.calUsed = true; showDrafts();
+  };
+}
+function showDrafts() {
+  view.innerHTML = `<h2>پیش‌نویس‌های هفته</h2><p class="hint">هر متن را ویرایش کن یا تیکش را بردار. بعد از تأیید، همه‌ی پست‌ها خودکار زمان‌بندی می‌شوند.</p>
+    <label for="cc">کانال</label><select id="cc">${db.ch.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>`
+    + db.cal.map(d => `<div class="post"><label class="row" style="align-items:center;margin:0"><input type="checkbox" class="on" checked style="width:auto"><span>${fa.format(new Date(d.ts * 1000))} · ${faTime.format(new Date(d.ts * 1000))}</span></label><textarea class="d" style="margin-top:8px;min-height:84px">${esc(d.text)}</textarea></div>`).join('')
+    + '<button class="btn" id="ok">تأیید و زمان‌بندی</button>';
+  view.querySelector('#ok').onclick = () => {
+    const cid = +view.querySelector('#cc').value, rows = view.querySelectorAll('.post');
+    let n = 0;
+    db.cal.forEach((d, i) => {
+      if (!rows[i].querySelector('.on').checked) return;
+      const text = rows[i].querySelector('.d').value.trim(); if (!text) return;
+      db.posts.push({ id: db.n++, channel_id: cid, text, scheduled_at: d.ts, repeat: 'none', status: 'pending' }); n++;
+    });
+    db.cal = null; toast(n.toLocaleString('fa-IR') + ' پست زمان‌بندی شد'); location.hash = '#posts';
+  };
+}
+const routes = { calendar: showCalendar, posts: showPosts, new: showNew, channels: showChannels, account: showAccount };
+function route() {
+  renderStrip();
+  const k = (location.hash || '#posts').slice(1);
+  const name = routes[k] ? k : 'posts';
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === name));
+  routes[name]();
+}
+addEventListener('hashchange', route);
+route();
+try { window.Eitaa?.WebApp?.ready?.(); } catch {}
+
+</script>
+</body>
+</html>
